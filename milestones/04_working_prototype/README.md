@@ -60,4 +60,4 @@ Our capstone project, "For the Record: Address and Gender in the Parliament", as
 
 ### Disclaimer:
 - Source documents can already be found in data/raw from previous milestone (3).
-- RAG base done, ingest-pipeline TBC since we do not have an API key yet.
+- RAG base done, ingest-pipeline works (tested: 596 chunks, size 1200, overlap 200), query-pipeline TBC since we do not have an API key yet, was not run end-to-end yet. The RAG results come from Experiments 4 to 4d, run manually in a Claude Project.
