@@ -1,0 +1,411 @@
+<title>Nationalrat excerpt statistics</title>
+<meta name="claude:search" content="Interactive statistics page for two excerpts from stenographic protocols of the Austrian National Council (Nationalrat). Click an excerpt to see counts and charts for forms of address, interjections, FPÖ calls and tone, taken from an AI's answers to five questions. Includes the annotated transcript text.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a reading-room page. Two excerpt cards act as the switch; below, a stats dossier with the transcript and five question sections. */
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --ink:#15181e; --ink2:#5b6270; --line:#dde0e6; --track:#e9ebf0;
+  --gold:#9a6b00; --gold-bg:#f7efd9;
+  --fpo:#257de0; --spo:#ec4647; --neos:#ee7fac; --none:#8b92a0;
+  --ok:#0a7a22; --flag:#b25a00;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101319; --surface:#181c24; --ink:#eceef2; --ink2:#a0a7b4; --line:#2b313c; --track:#262c37;
+  --gold:#e0b04a; --gold-bg:#2a2414; --fpo:#338ced; --spo:#eb6263; --neos:#e24d8b; --none:#7b8391; --ok:#3fb95a; --flag:#e69a45; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101319; --surface:#181c24; --ink:#eceef2; --ink2:#a0a7b4; --line:#2b313c; --track:#262c37;
+  --gold:#e0b04a; --gold-bg:#2a2414; --fpo:#338ced; --spo:#eb6263; --neos:#e24d8b; --none:#7b8391; --ok:#3fb95a; --flag:#e69a45; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1}
+h2{font-size:24px;line-height:1.2}
+h3{font-size:17px;font-family:var(--sans);font-weight:600}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+header.top{padding-block:40px 24px;display:grid;gap:12px}
+header.top p{color:var(--ink2);max-width:62ch}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px;min-width:0;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--gold)}
+.card:focus-visible,.chip:focus-visible,.tab:focus-visible,tr.sel:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.card .who{font-family:var(--serif);font-size:20px;font-weight:600}
+.card .quote{font-family:var(--serif);font-style:italic;color:var(--ink2);font-size:15px}
+.card .meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.card .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.card .open{font-size:13px;font-weight:600;color:var(--gold)}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.p-FPÖ{color:var(--fpo)}.p-SPÖ{color:var(--spo)}.p-NEOS{color:var(--neos)}
+nav.sub{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:28px;display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:500;color:var(--ink2)}
+.tab:hover{background:var(--track);color:var(--ink)}
+main section{padding-block:34px 6px;display:grid;gap:18px;scroll-margin-top:56px}
+.qtext{font-size:14px;color:var(--ink2);border-left:3px solid var(--gold);padding:2px 0 2px 12px;max-width:80ch}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.glance div{background:var(--surface);padding:14px 16px}
+.glance .n{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.glance .l{font-size:12px;color:var(--ink2)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.note{font-size:13px;color:var(--ink2)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) 1fr 34px;gap:10px;align-items:center;font-size:13px}
+.bar .lab{overflow-wrap:anywhere}
+.bar .trk{height:14px;background:var(--track);border-radius:3px;position:relative}
+.bar .fill{height:100%;border-radius:0 4px 4px 0;background:var(--gold);min-width:2px}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar .fill.hatch{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.35) 3px 5px)}
+.tl{position:relative;height:46px;margin-top:4px}
+.tl .axis{position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line)}
+.tl button{all:unset;cursor:pointer;position:absolute;top:13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:2px solid var(--surface);background:var(--none);box-sizing:border-box}
+.tl button.on,.tl button:hover{outline:2px solid var(--ink);z-index:2}
+.tl button:focus-visible{outline:2px solid var(--gold)}
+.tl .a{position:absolute;top:34px;font-size:11px;color:var(--ink2)}
+.tl .tick{position:absolute;top:18px;width:2px;height:10px;margin-left:-1px;background:var(--ink2);opacity:.45}
+.bg-FPÖ{background:var(--fpo)!important}.bg-SPÖ{background:var(--spo)!important}.bg-NEOS{background:var(--neos)!important}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.detail{min-height:68px;background:var(--gold-bg);border-radius:8px;padding:10px 14px;font-size:14px}
+.detail b{font-weight:600}
+.transcript{font-family:var(--serif);font-size:17px;line-height:1.75;max-height:460px;overflow:auto;padding-right:10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;font:500 13.5px/1.4 var(--sans);display:inline;padding:1px 6px;margin:0 1px;border-radius:5px;border:1px solid;background:color-mix(in srgb,currentColor 10%,transparent)}
+.chip .tx{color:var(--ink)}
+.chip.on{background:color-mix(in srgb,currentColor 28%,transparent);box-shadow:0 0 0 2px currentColor}
+.chip.p-null{color:var(--none)}
+.react{font-family:var(--sans);font-size:12.5px;color:var(--ink2);font-style:italic}
+.reply{font-family:var(--sans);font-size:13px;color:var(--ink2);font-style:italic}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.sel{cursor:pointer}
+tr.sel:hover td,tr.sel.on td{background:var(--gold-bg)}
+td.q{font-family:var(--serif);font-size:14px}
+td.num{font-variant-numeric:tabular-nums;color:var(--ink2)}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--track);white-space:nowrap}
+.checks{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px}
+.checks .ic{font-weight:700}
+.checks .ok{color:var(--ok)}.checks .flag{color:var(--flag)}
+.split{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px;background:var(--surface)}
+.split div{display:flex;align-items:center;padding-inline:8px;font-size:12px;font-weight:600;color:#fff;min-width:0;white-space:nowrap}
+.split .rest{background:var(--track);color:var(--ink)}
+footer{padding-block:40px;color:var(--ink2);font-size:13px;max-width:70ch}
+.sharednote{background:var(--gold-bg);border-radius:8px;padding:10px 14px;font-size:13.5px}
+@media (max-width:520px){.bar{grid-template-columns:96px 1fr 28px}.transcript{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Stenographic protocol · Nationalrat</div>
+  <h1>Two excerpts, five questions, in numbers</h1>
+  <p>Pick an excerpt to see the statistics behind the AI's answers: who is addressed and how, who interjects, how the President calls up speakers, the tone, and what comes from the FPÖ. Counts were also checked against the transcript text.</p>
+</header>
+
+<div class="picker" id="picker" role="group" aria-label="Choose an excerpt"></div>
+<nav class="sub" id="subnav" aria-label="Sections"></nav>
+<main id="main"></main>
+
+<footer>Statistics are derived from the AI output in <i>experiments_output.docx</i> (answers to questions 1 to 5 for each excerpt). Tone categories are my grouping of the AI's own wording for each interjection; "uncertain" marks cases where the AI itself said the reading could go either way. Gender and tone are as recognisable from the text only.</footer>
+</div>
+
+<script>
+const PARSED = {"1": {"segs": [["t", "Abgeordnete Ines Holzegger (NEOS): Vielen herzlichen Dank, Herr Präsident! Werte Frau Staatssekretärin! Hohes Haus! "], ["blk", [{"kind": "interj", "who": "Matznetter", "party": "SPÖ", "content": null, "raw": "Zwischenruf des Abg. Matznetter [SPÖ]"}]], ["t", " Liebe Zuseherinnen und Zuseher! Aktuell herrscht wieder Goldgräberstimmung, aber es ist nicht so wirklich eine Gräberstimmung, mehr eine Ankaufstimmung. Stellen Sie sich vor: ein Gasthaus am Land. In der Stube sitzt ein sehr freundlicher Herr, der anbietet, Ihren alten Schmuck, Ihr altes Gold zu wirklichen Toppreisen zu kaufen. "], ["blk", [{"kind": "interj", "who": "Darmann", "party": "FPÖ", "content": "Ja, das ist die übliche Praxis in einem Landgasthaus!", "raw": "Abg. Darmann [FPÖ] -- erheitert --: Ja, das ist die übliche Praxis in einem Landgasthaus!"}]], ["t", " Die Anzeige dafür haben Sie aus dem Postkasten -- ein Flyer -- beziehungsweise haben Sie es in der Wochenzeitung, der Sie vertrauen, oder auf sozialen Medien -- Facebook und so weiter -- gesehen. Für ganz viele ältere Menschen wirkt das harmlos und durchaus seriös. Was sie aber nicht wissen: Da geht es nicht immer fair zu. Denn wenn man dann nach dem Verkauf zu Hause ankommt, kommt man vielleicht drauf, dass man gescammt wurde -- wir haben es vorhin schon gehört. Dann ist es leider schon zu spät. Der Ankäufer ist weg, wir können ihn nicht mehr finden. Lassen Sie mich auch eines in aller Deutlichkeit sagen: Das hat nichts und rein gar nichts mit fairem Wettbewerb zu tun. Denken wir nur an die Juwelierinnen und Juweliere, die sich an wirklich strenge Regeln halten müssen, und die tagtäglich damit konfrontiert sind, dann in die gleiche Schublade wie diese windigen Goldankäufer, die mobil unterwegs sind, gesteckt zu werden! Es gibt durchaus aus gutem Grund strenge Regeln, aber diese müssen auch für alle gelten. Das ist richtig so, denn besonders beim Gold geht es um jedes Gramm. Jedes Gramm kann wirklich viel Geld bedeuten, das dann am Ende in der Tasche fehlt. Egal ob mobil oder stationär, die Regeln müssen einfach für alle gelten. Darum brauchen wir einfach bessere Kontrollen direkt vor Ort. Die Finanzpolizei, die Marktaufsicht müssen da konsequent durchgreifen. Ja, der Antrag ist ein erster Schritt. Selbstverständlich wollen wir, dass das nicht nur eine Willensbekundung ist, sondern dass wir auch ins Tun kommen. Das erwarten wir uns auch: dass die Umsetzung gut und schnell vonstattengeht. Ich weiß, es ist heute schon relativ spät. Ich weiß nicht, wie viele Zuseherinnen und Zuseher noch via Livestream dabei sind. Ich hoffe aber wirklich inständig, dass mit unserer Arbeit hier, mit der Berichterstattung über die Medien das Thema wirklich ein bisschen breiter in die Öffentlichkeit kommt, denn die Regeln sind eine Sache, aber Awareness ist die andere Sache. Es ist wirklich extrem wichtig, dass in Zukunft weniger Bürgerinnen und Bürger Opfer dieser Scams werden. Weil wir ja schon über die Anträge im Ausschuss sprechen, erlauben Sie mir noch ein paar kurze Sätze zum Kollegen Wurm. Ich finde es spannend, dass genau beim Konsumentenschutzpunkt die beiden Kolleginnen und Kollegen von Ihnen, die ich mir eigentlich im Ausschuss einmal wünschen würde, nicht da sind, nämlich den Kollegen Schiefer und die Kollegin Kolm. Denn ich wüsste wirklich gerne, wofür die FPÖ jetzt steht: Für ein komplett sozialistisch angelegtes Wirtschaftssystem, wo der Staat maximal eingreift "], ["blk", [{"kind": "interj", "who": null, "party": "SPÖ", "content": "Was?", "raw": "Ruf bei der SPÖ: Was?"}]], ["t", ", oder für das andere, für die wirtschaftliche Freiheit? "], ["blk", [{"kind": "interj", "who": "Kaniak", "party": "FPÖ", "content": "Für Freiheit! Merk dir das, ein Wort reicht: Freiheit!", "raw": "Abg. Kaniak [FPÖ]: Für Freiheit! Merk dir das, ein Wort reicht: Freiheit!"}, {"kind": "interj", "who": null, "party": "FPÖ", "content": "Bei uns hat alles Platz! Wir sind Volkspartei!", "raw": "Ruf bei der FPÖ: Bei uns hat alles Platz! Wir sind Volkspartei!"}]], ["t", " Ich weiß es nicht. Es sind irgendwie gemischte Signale, die ich da bekomme: Wurm und Kolm. "], ["blk", [{"kind": "interj", "who": null, "party": "FPÖ", "content": "Das ist nur eine Verständnisfrage!", "raw": "Ruf bei der FPÖ: Das ist nur eine Verständnisfrage!"}]], ["t", " Also vielleicht entscheiden Sie sich da einmal. "], ["blk", [{"kind": "applause", "who": null, "party": null, "content": null, "raw": "Beifall bei den NEOS"}, {"kind": "interj", "who": "Kaniak", "party": "FPÖ", "content": "Für diese Empfindungsstörungen können wir aber nichts!", "raw": "Abg. Kaniak [FPÖ]: Für diese Empfindungsstörungen können wir aber nichts!"}]], ["t", " Ein letzter Punkt noch zu dem Antrag mit den drei Dezimalstellen bei den Tankstellen. "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Das ist relativ unkompliziert!", "raw": "Abg. Wurm [FPÖ]: Das ist relativ unkompliziert!"}]], ["t", " Ich habe Ihnen das auch schon im Ausschuss erklärt: Es ist ja interessant, wenn man sich den Antrag -- der ist ja öffentlich, den kann sich jeder ansehen -- und das, worauf er basiert, anschaut. "], ["blk", [{"kind": "interj", "who": "Petschnig", "party": "FPÖ", "content": null, "raw": "Zwischenruf des Abg. Petschnig [FPÖ]"}]], ["t", " Zur Erinnerung: Wir haben 2026. Der Antrag basiert auf einer Presseaussendung des Arbö von 2009 "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Genau!", "raw": "Abg. Wurm [FPÖ]: Genau!"}]], ["t", ", in der der Arbö explizit sagt: Wenn die dritte Dezimalstelle gestrichen wird, kann es zu Preissteigerungen kommen. "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Das haben Sie nicht genau gelesen, Frau Kollegin!", "raw": "Abg. Wurm [FPÖ]: Das haben Sie nicht genau gelesen, Frau Kollegin!"}]], ["t", " -- Das wollen Sie? Wirklich? Das wollen Sie? "], ["blk", [{"kind": "applause", "who": null, "party": null, "content": null, "raw": "Beifall bei den NEOS"}]], ["t", " Begründet wird es auch damit, dass wir die dritte Dezimalstelle haben, weil ja die Umstellung vom Schilling auf den Euro passiert ist. Ich habe gar nicht gewusst -- ich gebe zu, ich bin ein bisschen jünger, aber ich kann mich nicht erinnern --, dass es in so vielen europäischen Ländern vor dem Euro den Schilling gab. "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Nein, aber andere Lokalwährungen!", "raw": "Abg. Wurm [FPÖ]: Nein, aber andere Lokalwährungen!"}]], ["t", " Denn es ist nicht nur Österreich, das diese dritte Dezimalstelle hat, aber vielleicht habe ich mich da einfach geirrt. "], ["blk", [{"kind": "interj", "who": "Steiner", "party": "FPÖ", "content": "Es hat die D-Mark gegeben!", "raw": "Abg. Steiner [FPÖ]: Es hat die D-Mark gegeben!"}]], ["t", " Jedenfalls finde ich es gut, dass wir uns heute für bessere Regeln beim mobilen Goldankauf aussprechen und ich hoffe, dass in Zukunft weniger Bürgerinnen und Bürger gescammt werden. -- Vielen Dank. "], ["blk", [{"kind": "applause", "who": null, "party": null, "content": null, "raw": "Beifall bei den NEOS"}, {"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Frau Kollegin, Sie haben nichts über das Gold gesagt!", "raw": "Abg. Wurm [FPÖ]: Frau Kollegin, Sie haben nichts über das Gold gesagt!"}, {"kind": "reply", "who": "Holzegger", "party": "NEOS", "content": "Natürlich hab ich etwas übers Gold gesagt!", "raw": "Abg. Holzegger [NEOS] -- auf dem Weg zu ihrem Sitzplatz --: Natürlich hab ich etwas übers Gold gesagt!"}]], ["t", ""]], "words": 693, "sent": 46}, "2": {"segs": [["t", "Abgeordneter Michael Seemayer (SPÖ): Danke, Herr Präsident! Frau Staatssekretärin! Eines muss man vielleicht gleich klarstellen: Es geht ja nicht um einen illegalen Goldankauf. -- Ich weiß ja nicht, ob du "], ["dir", "in Richtung Abg. Wurm [FPÖ]"], ["t", ", Peter, etwas mit illegalen Goldankäufen zu tun hast, aber illegaler Goldankauf ist per se verboten. "], ["blk", [{"kind": "laughter", "who": null, "party": null, "content": null, "raw": "Heiterkeit des Abg. Hofer [NEOS]"}]], ["t", " Also es geht eher um die derzeit legalen Möglichkeiten, Gold anzukaufen. Eines möchte ich aber kurz noch klären: Es sind natürlich viele Anträge im Ausschuss diskutiert worden -- dort haben wir es ja auch diskutiert --, andere Anträge haben es da vielleicht nicht hineingeschafft. "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Einer hat's geschafft! Einer!", "raw": "Abg. Wurm [FPÖ]: Einer hat's geschafft! Einer!"}]], ["t", " Ich sage einmal, einer hat es geschafft, andere vielleicht nicht, weil sie vielleicht auch nicht so brauchbar waren. Die dritte Dezimalstelle bei den Tankstellen gibt es nicht per Gesetz, sondern das machen die Tankstellen immer noch freiwillig. Es ist nicht verboten, dass man mehrere Dezimalstellen bei Preisen ausweist. Schau dir einmal deine Stromrechnung an -- ich habe mir meine angeschaut, da gibt es sechs Dezimalstellen bei den Strompreisen. "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Die Tankstellen machen sieben!", "raw": "Abg. Wurm [FPÖ]: Die Tankstellen machen sieben!"}]], ["t", " Ich bin froh, dass nicht gerundet wird, denn wenn man bei den Tankstellen mathematisch runden würde, würde es in Wirklichkeit teurer werden "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Billiger!", "raw": "Abg. Wurm [FPÖ]: Billiger!"}]], ["t", ", nicht billiger. Wenn hinten ein Neuner steht, geht es meistens nach oben und nicht nach unten, das sagen Arbö und ÖAMTC übrigens auch. "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Billiger! Der Neuner kommt eine Stelle vor!", "raw": "Abg. Wurm [FPÖ]: Billiger! Der Neuner kommt eine Stelle vor!"}]], ["t", " Worum geht es aber in dem Antrag, der es ins Parlament geschafft hat? -- Da geht es nicht um den illegalen Goldankauf -- der ist per se verboten --, es geht um die legalen Möglichkeiten, Gold zu verkaufen, zu verwerten. Es geht darum, dass der Goldpreis in den vergangenen Monaten historische Höhen erreicht hat, die Marke von 4 000 Dollar je Unze teilweise überschritten hat. "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Ich habe kein Gold, ich weiß es nicht!", "raw": "Abg. Wurm [FPÖ]: Ich habe kein Gold, ich weiß es nicht!"}]], ["t", " Gemeinsam mit der hohen Inflation und der Teuerung der letzten Jahre verspüren viele einen zusätzlichen Liquiditätsbedarf. Diese Entwicklung hat einem oft fragwürdigen Geschäftsmodell entsprechend Aufwind verschafft, nämlich dem mobilen, kurzfristig agierenden Goldankauf. Vielleicht ist Ihnen das schon einmal aufgefallen oder Sie sind schon einmal über Inserate oder Flugblätter gestolpert oder auch Werbeanzeigen in sozialen Medien "], ["blk", [{"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Wie geht das jetzt noch einmal genau?", "raw": "Abg. Wurm [FPÖ]: Wie geht das jetzt noch einmal genau?"}]], ["t", ", in denen sogenannte Goldankäufer Gold und andere Edelmetalle zu Spitzenpreisen kaufen wollen "], ["blk", [{"kind": "interj", "who": "Hafenecker", "party": "FPÖ", "content": null, "raw": "Zwischenruf des Abg. Hafenecker [FPÖ]"}]], ["t", ", meistens in angemieteten Geschäftslokalen oder auch in Gasthäusern oder Hotels. Was ist aber das Problem bei diesen Geschäften und bei diesen fragwürdigen Methoden? -- Oftmals wird über fragwürdige Praktiken bei den Ankaufsgesprächen berichtet: Es kommt zu erhöhtem Verkaufsdruck und sogenannten Kopplungsgeschäften. Außerdem sind solche Ankäufer oft nur wenige Tage im Lande und im Nachhinein nur schwer erreichbar. Weiters gibt es Hinweise darauf, dass mitunter Preise gezahlt werden, die deutlich unter den marktüblichen Richtwerten liegen. Auch ist beim Fehlen von Registrierkassen nicht auszuschließen, dass die Einnahmen an der Finanz vorbeigeschleust werden, und es bestehen Zweifel, ob die verwendeten Waagen durchgehend den österreichischen Eichvorschriften entsprechen. "], ["blk", [{"kind": "applause", "who": null, "party": null, "content": null, "raw": "Beifall bei den NEOS sowie des Abg. Kocevar [SPÖ]"}, {"kind": "interj", "who": null, "party": "NEOS", "content": "Bravo!", "raw": "Ruf bei NEOS: Bravo!"}, {"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "NEOS, was ist denn los mit euch?", "raw": "Abg. Wurm [FPÖ]: NEOS, was ist denn los mit euch?"}]], ["t", " Bei unseren deutschen Nachbarn wurden bereits so manipulierte Waagen beschlagnahmt, und Stichproben haben gezeigt, dass oftmals nur 30 bis 50 Prozent des tatsächlichen Warenwerts angeboten werden. Diese Praktiken schaden nicht nur den Konsumentinnen und Konsumenten, sondern bringen auch jene Juwelierinnen und Juweliere in Verruf, die sich an gesetzliche Vorgaben halten. Warum werden dann trotzdem solche Goldankäufer aufgesucht und nicht die eingesessenen Juwelierinnen und Juweliere? -- Vermutlich oft aus Scham oder falschem Stolz, gerade im ländlichen Raum: Es könnte ja sein, dass einer im Ort mitbekommt, dass man vielleicht Geldsorgen hat. Diese Lebenslagen von unseren Mitbürgerinnen und Mitbürgern dürfen nicht ausgenutzt werden. Es braucht da einen besseren Schutz für die Konsumentinnen und Konsumenten. Das wollen wir mit unserem Antrag in die Wege leiten. -- Danke. "], ["blk", [{"kind": "applause", "who": null, "party": null, "content": null, "raw": "Beifall bei der SPÖ, bei Abgeordneten der ÖVP sowie des Abg. Hofer [NEOS]"}, {"kind": "interj", "who": "Wurm", "party": "FPÖ", "content": "Bravo!", "raw": "Abg. Wurm [FPÖ]: Bravo!"}]], ["t", ""]], "words": 550, "sent": 31}};
+
+const TONE = {
+  iron:['Ironic / mocking'], assert:['Assertive / defensive'], fact:['Factual correction / objection'],
+  rep:['Reproach'], agree:['Agreement / approval'], surp:['Surprise / objection'], none:['No wording recorded']
+};
+const Q = {
+  1:'Which forms of address occur in this excerpt, and who is addressed in each case? Title, name form (first/last name) and gender as far as recognisable.',
+  2:'Do interjections occur in this excerpt and what are they? For each: who calls out (name, gender, party), what is said, and the total.',
+  3:'How does the President of the National Council usually address speakers? Examples, and does the form differ for women and men?',
+  4:'In two to three sentences: how is the speaker addressed and interrupted in this excerpt, regarding tone and attitude?',
+  5:'Which interjections in this excerpt come from members of the FPÖ?'
+};
+
+/* ---- data per excerpt (from the AI output) ---- */
+const D = {
+ 1:{
+  label:'Excerpt 1', speaker:'Ines Holzegger', party:'NEOS', gender:'female (stated in text)', sex:'f',
+  teaser:'„Aktuell herrscht wieder Goldgräberstimmung, aber es ist nicht so wirklich eine Gräberstimmung, mehr eine Ankaufstimmung."',
+  topic:'Mobile gold buyers and the three-decimal petrol price motion',
+  addr:[
+   ['direct','Herr Präsident!','The presiding President','Title only','male'],
+   ['direct','Werte Frau Staatssekretärin!','A state secretary','Title only','female'],
+   ['direct','Hohes Haus!','The National Council as a body','Group / institution','n/a'],
+   ['direct','Liebe Zuseherinnen und Zuseher!','The viewers','Group / institution','both / mixed'],
+   ['inInterj','Frau Kollegin, Sie haben nichts über das Gold gesagt!','Holzegger (called by Wurm)','Title only','female'],
+   ['inInterj','Das haben Sie nicht genau gelesen, Frau Kollegin!','Holzegger (called by Wurm)','Title only','female'],
+   ['pronoun','Stellen Sie sich vor … / Ihren alten Schmuck','Listeners in general','Pronoun only','unclear','Sie'],
+   ['pronoun','Lassen Sie mich … / erlauben Sie mir …','Unclear (President or plenum)','Pronoun only','unclear','Sie'],
+   ['pronoun','Ich habe Ihnen das auch schon im Ausschuss erklärt','Unclear','Pronoun only','unclear','Sie'],
+   ['pronoun','Das wollen Sie? Wirklich?','Unclear','Pronoun only','unclear','Sie'],
+   ['pronoun','Also vielleicht entscheiden Sie sich da einmal','Probably the FPÖ as a group','Pronoun only','unclear','Sie'],
+   ['pronoun','Merk dir das, ein Wort reicht: Freiheit!','Unclear (said by Kaniak)','Pronoun only','unclear','du'],
+   ['third','zum Kollegen Wurm','Wurm (FPÖ), about him','Title + last name','male'],
+   ['third','den Kollegen Schiefer','Schiefer, about him','Title + last name','male'],
+   ['third','die Kollegin Kolm','Kolm, about her','Title + last name','female'],
+   ['third','Wurm und Kolm','Wurm and Kolm','Last name only','both / mixed'],
+   ['group','Juwelierinnen und Juweliere','Third-person group','Group / institution','both / mixed'],
+   ['group','Bürgerinnen und Bürger','Third-person group','Group / institution','both / mixed'],
+   ['group','Zuseherinnen und Zuseher via Livestream','Third-person group','Group / institution','both / mixed']
+  ],
+  ij:[ // in transcript order: caller gender note, tone, uncertain, addresses speaker
+   {t:'none',g:'unclear',note:'Wording not recorded.'},
+   {t:'iron',g:'unclear',note:'Reacts to her country-inn scenario; marked "erheitert" and probably ironic.'},
+   {t:'surp',g:'unclear',note:'Reaction to her remark about a system where the state intervenes maximally.'},
+   {t:'assert',g:'unclear',reg:'du',note:'Answers "what does the FPÖ stand for?"; uses informal du with her.'},
+   {t:'assert',g:'unclear',note:'Self-description of the party, same question as above.'},
+   {t:'assert',g:'unclear',note:'Defensive or deflecting reply to "gemischte Signale".'},
+   {t:'iron',g:'unclear',note:'"Empfindungsstörungen" is ironic wording; likely sarcastic.'},
+   {t:'fact',g:'male',note:'Factual rejoinder on the three-decimal petrol motion.'},
+   {t:'none',g:'unclear',note:'Wording not recorded.'},
+   {t:'agree',g:'male',u:1,note:'Agrees that the motion rests on a 2009 Arbö press release; genuine or ironic is unclear.'},
+   {t:'fact',g:'male',reg:'Sie',note:'Objection to her reading of the Arbö statement; addresses her as "Frau Kollegin".'},
+   {t:'fact',g:'male',note:'Corrects her remark about the Schilling.'},
+   {t:'fact',g:'unclear',note:'Also corrects the Schilling remark.'},
+   {t:'rep',g:'male',reg:'Sie',note:'Reproach after her closing words; she answers directly.'}
+  ],
+  reactions:[['Applause (NEOS)',3],['Speaker\'s own reply',1]],
+  tone4:'Formal address to the chair and house; FPÖ members answer in the same polite register (Wurm: "Frau Kollegin"), but with a reproachful, corrective tone. Most interjections are ironic or challenging; Kaniak switches to informal du. No call to order. Matznetter\'s and Petschnig\'s interjections have no recorded wording.',
+  checks:[
+   ['ok','14 interjections (Q2) confirmed against the transcript. 3 applause reactions and the speaker\'s own reply were correctly left out.'],
+   ['ok','12 FPÖ interjections (10 by named members, 2 unnamed calls) confirmed. Wurm 5, Kaniak 2 also match.'],
+   ['flag','The Q5 answer first states 11 (9 named plus 2 unnamed), then corrects itself to 12. The corrected figure is the right one.'],
+   ['flag','Wurm is male in the Q1 and Q2 answers but "gender unclear" in Q5.'],
+   ['flag','The Q3 answer is word-for-word the same as for Excerpt 2 and cites other project documents. Neither excerpt contains a President\'s speech, so it describes the wider protocol.']
+  ]
+ },
+ 2:{
+  label:'Excerpt 2', speaker:'Michael Seemayer', party:'SPÖ', gender:'male (inferred from first name)', sex:'m',
+  teaser:'„Eines muss man vielleicht gleich klarstellen: Es geht ja nicht um einen illegalen Goldankauf."',
+  topic:'Mobile gold buyers, consumer protection, and decimal places at petrol stations',
+  addr:[
+   ['direct','Danke, Herr Präsident!','The presiding President','Title only','male'],
+   ['direct','Frau Staatssekretärin!','A state secretary','Title only','female'],
+   ['direct','ob du (in Richtung Abg. Wurm [FPÖ]), Peter, …','Wurm (FPÖ)','First name only','male','du',1],
+   ['pronoun','Schau dir einmal deine Stromrechnung an','Unclear (Wurm or generic "du")','Pronoun only','unclear','du'],
+   ['pronoun','Vielleicht ist Ihnen das schon einmal aufgefallen …','The plenary audience in general','Pronoun only','unclear','Sie'],
+   ['inInterj','NEOS, was ist denn los mit euch?','The NEOS group (called by Wurm)','Group / institution','n/a','du'],
+   ['group','unseren deutschen Nachbarn','Third-person group','Group / institution','unclear'],
+   ['group','Konsumentinnen und Konsumenten','Third-person group','Group / institution','both / mixed'],
+   ['group','Juwelierinnen und Juweliere','Third-person group','Group / institution','both / mixed'],
+   ['group','Mitbürgerinnen und Mitbürgern','Third-person group','Group / institution','both / mixed']
+  ],
+  ij:[
+   {t:'fact',g:'unclear',note:'Answers his remark that other motions did not make it into committee.'},
+   {t:'fact',g:'unclear',note:'Corrects his "six decimal places" claim about electricity prices.'},
+   {t:'fact',g:'unclear',note:'Contradicts his "teurer werden".'},
+   {t:'fact',g:'unclear',note:'Repeats the contradiction and adds an argument about the digit nine.'},
+   {t:'assert',g:'unclear',u:1,note:'Distancing statement after the gold price remark; could be mildly ironic.'},
+   {t:'iron',g:'unclear',note:'Follows his description of adverts and flyers; probably sarcastic.'},
+   {t:'none',g:'unclear',note:'Wording not recorded.'},
+   {t:'agree',g:'unclear',note:'Approving call alongside the applause.'},
+   {t:'iron',g:'unclear',note:'Rhetorical question aimed at the NEOS after they applauded.'},
+   {t:'iron',g:'unclear',u:1,note:'Follows the closing applause; likely sarcastic, but the text does not settle it.'}
+  ],
+  reactions:[['Applause',2],['Laughter (Hofer, NEOS)',1]],
+  tone4:'No one addresses Seemayer formally. The tone toward him is teasing and contradicting, turning sarcastic towards the end. He addresses Wurm casually with du and first name, and Wurm\'s quick banter suggests a familiar relationship.',
+  checks:[
+   ['ok','10 interjections (Q2) confirmed against the transcript, plus 3 non-verbal reactions correctly left out.'],
+   ['ok','9 FPÖ interjections confirmed: Wurm 8, Hafenecker 1. The table in Q5 matches the transcript.'],
+   ['flag','The Q4 answer is a bulleted list, not the two to three sentences requested.'],
+   ['flag','"Ruf bei NEOS: Bravo!" is described as one individual member. The text only says it comes from the NEOS benches.'],
+   ['flag','The Q3 answer is word-for-word the same as for Excerpt 1 and cites other project documents. Neither excerpt contains a President\'s speech.']
+  ]
+ }
+};
+
+const ADDR_TYPE={direct:'Direct address',inInterj:'Address inside an interjection',pronoun:'Pronoun only (Sie / du)',third:'Named in third person',group:'Group reference (not an address)'};
+
+/* ---- Q3: President, shared by both excerpts ---- */
+const Q3={
+  people:[['Kickl','m',15,'Klubobmann'],['Schnedlitz','m',8,'Abgeordneter'],['Gewessler','f',5,'Klubobfrau'],['Herr','f',5,'Abgeordnete'],['Schuch-Gubik','f',5,'Abgeordnete'],['Erasim','f',4,'Abgeordnete'],['Brandweiner','m',4,'Abgeordneter']],
+  pairs:[['Herr','Frau'],['Nächster','Nächste'],['Redner','Rednerin'],['Abgeordneter','Abgeordnete'],['Klubobmann','Klubobfrau']]
+};
+
+/* ---- helpers ---- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const count=(arr,f)=>{const m=new Map();arr.forEach(x=>{const k=f(x);m.set(k,(m.get(k)||0)+1)});return [...m]};
+function bars(rows,{color,total,hatch}={}){
+  const max=Math.max(...rows.map(r=>r[1]),1);
+  return `<div class="bars">${rows.map(r=>`<div class="bar"><span class="lab">${esc(r[0])}</span><span class="trk"><span class="fill ${r[2]?'bg-'+r[2]:''} ${r[3]?'hatch':''}" style="display:block;width:${r[1]/max*100}%"></span></span><span class="val">${r[1]}</span></div>`).join('')}</div>`;
+}
+const gKey=g=>g.startsWith('male')?'male':g.startsWith('female')?'female':g;
+
+/* ---- state ---- */
+let cur=1, sel=null;
+const IJ={1:[],2:[]};
+
+function buildIJ(k){
+  const segs=PARSED[k].segs; const list=[];
+  segs.forEach(s=>{ if(s[0]==='blk') s[1].forEach(p=>{ if(p.kind==='interj') list.push(p) }) });
+  return list.map((p,i)=>({...p,...D[k].ij[i],i}));
+}
+[1,2].forEach(k=>IJ[k]=buildIJ(k));
+
+function who(p){ return p.who? p.who : 'unnamed ('+p.party+' bench)' }
+
+function renderPicker(){
+  $('#picker').innerHTML=[1,2].map(k=>{
+    const d=D[k],n=IJ[k].length;
+    return `<button class="card" data-k="${k}" aria-pressed="${k===cur}">
+      <span class="eyebrow">${d.label}</span>
+      <span class="who">${d.speaker} <span class="pill p-${d.party}">${d.party}</span></span>
+      <span class="quote">${d.teaser}</span>
+      <span class="meta"><span><b>${PARSED[k].words}</b> words</span><span><b>${n}</b> interjections</span><span>${esc(d.topic)}</span></span>
+      <span class="open">${k===cur?'Showing statistics ↓':'Show statistics →'}</span></button>`}).join('');
+  document.querySelectorAll('.card').forEach(b=>b.onclick=()=>go(+b.dataset.k));
+}
+
+function transcript(k){
+  const d=D[k]; let ij=0;
+  const html=PARSED[k].segs.map(s=>{
+    if(s[0]==='t') return esc(s[1]);
+    if(s[0]==='dir') return `<span class="react">(${esc(s[1])})</span>`;
+    return ' '+s[1].map(p=>{
+      if(p.kind==='interj'){const x=IJ[k][ij++]; const c=x.content?`${esc(x.who||'')}${x.who?': ':''}${esc(x.content)}`:`${esc(x.who||'')} <i>(no wording)</i>`;
+        return `<button class="chip p-${x.party}" data-i="${x.i}" aria-label="Interjection ${x.i+1}"><span class="tx">${x.who?'<b>'+esc(x.who)+'</b> ':'<b>'+x.party+' bench</b> '}${x.content?esc(x.content):'<i>no wording recorded</i>'}</span></button>`}
+      if(p.kind==='reply') return `<span class="reply">${esc(p.raw)}</span>`;
+      return `<span class="react">(${esc(p.raw)})</span>`;
+    }).join(' ')+' ';
+  }).join('');
+  return html;
+}
+
+function timeline(k){
+  const segs=PARSED[k].segs; const total=segs.reduce((a,s)=>a+(s[0]==='t'?s[1].length:0),0);
+  let acc=0,i=0,dots=[];
+  segs.forEach(s=>{ if(s[0]==='t') acc+=s[1].length; else if(s[0]==='blk') s[1].forEach(p=>{ if(p.kind==='interj'){dots.push([i++,acc/total])} }) });
+  return `<div class="tl" aria-label="Where interjections fall in the speech"><div class="axis"></div><span class="a" style="left:0">start of speech</span><span class="a" style="right:0">end</span>
+  ${dots.map(([i,f])=>`<button class="bg-${IJ[k][i].party}" style="left:${(f*100).toFixed(1)}%" data-i="${i}" title="${esc(who(IJ[k][i]))}" aria-label="Interjection ${i+1}, ${esc(who(IJ[k][i]))}"></button>`).join('')}</div>`;
+}
+
+function toneLabel(t){return TONE[t][0]}
+function ijTable(k,filter){
+  const rows=IJ[k].filter(filter||(()=>true));
+  return `<div class="tablewrap"><table><thead><tr><th>#</th><th>Caller</th><th>Party</th><th>What is said</th><th>Tone (from AI wording)</th></tr></thead><tbody>${rows.map(x=>`<tr class="sel" tabindex="0" data-i="${x.i}"><td class="num">${x.i+1}</td><td>${esc(who(x))}</td><td><span class="pill p-${x.party}">${x.party}</span></td><td class="q">${x.content?esc(x.content):'<i>no wording recorded</i>'}</td><td><span class="tag">${toneLabel(x.t)}${x.u?' · uncertain':''}</span></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function partyBars(list){return count(list,x=>x.party).sort((a,b)=>b[1]-a[1]).map(([p,n])=>[p,n,p])}
+
+function render(){
+  const k=cur,d=D[k],ij=IJ[k],words=PARSED[k].words;
+  const fpo=ij.filter(x=>x.party==='FPÖ'), named=ij.filter(x=>x.who);
+  const addresses=d.addr.filter(a=>a[0]!=='group');
+  const direct=d.addr.filter(a=>a[0]==='direct'||a[0]==='inInterj');
+  const spkInterjAddr=ij.filter(x=>x.reg);
+  const dens=(ij.length/words*100).toFixed(1);
+  const byMember=count(fpo,x=>x.who||'unnamed FPÖ calls').sort((a,b)=>b[1]-a[1]);
+  const callers=count(ij,x=>x.who||('unnamed ('+x.party+')')).sort((a,b)=>b[1]-a[1]);
+  const callerRows=callers.map(([n,v])=>{const x=ij.find(y=>(y.who||('unnamed ('+y.party+')'))===n);return [n+' · '+x.party,v,x.party]});
+  const toneAll=count(ij,x=>x.t).sort((a,b)=>b[1]-a[1]).map(([t,n])=>[toneLabel(t),n]);
+  const toneFpo=count(fpo,x=>x.t).sort((a,b)=>b[1]-a[1]).map(([t,n])=>[toneLabel(t),n]);
+  const wording=ij.filter(x=>x.content).length;
+  const sexCount=ij.filter(x=>x.g!=='unclear').length;
+
+  $('#subnav').innerHTML=[['overview','Overview'],['q1','Q1 Address'],['q2','Q2 Interjections'],['q3','Q3 President'],['q4','Q4 Tone'],['q5','Q5 FPÖ'],['checks','Checks']].map(t=>`<a class="tab" href="#${t[0]}-${k}" data-s="${t[0]}">${t[1]}</a>`).join('');
+
+  $('#main').innerHTML=`
+  <section id="overview"><h2>${d.label}: ${d.speaker} (${d.party})</h2>
+   <div class="glance">
+    <div><div class="n">${words}</div><div class="l">words in the excerpt</div></div>
+    <div><div class="n">${ij.length}</div><div class="l">interjections</div></div>
+    <div><div class="n">${dens}</div><div class="l">interjections per 100 words</div></div>
+    <div><div class="n">${fpo.length}</div><div class="l">from the FPÖ (${Math.round(fpo.length/ij.length*100)}%)</div></div>
+    <div><div class="n">${addresses.length}</div><div class="l">forms of address (Q1)</div></div>
+   </div>
+   <div class="panel"><h3>Transcript with interjections</h3>
+    <p class="note">Each dot is one interjection, placed where it falls in the speech. Click a dot, a highlighted call in the text or a table row to see it.</p>
+    <div class="legend">${[...new Set(ij.map(x=>x.party))].map(p=>`<span><i class="bg-${p}"></i>${p}</span>`).join('')}<span>Italic grey: applause, laughter and stage directions (not counted)</span></div>
+    ${timeline(k)}
+    <div class="detail" id="detail" aria-live="polite">Select an interjection to see who calls, what is said and how the AI read the tone.</div>
+    <div class="transcript">${transcript(k)}</div>
+   </div>
+  </section>
+
+  <section id="q1"><div><div class="eyebrow">Question 1</div><h2>Forms of address</h2></div><p class="qtext">${Q[1]}</p>
+   <div class="grid">
+    <div class="panel"><h3>By type</h3>${bars(count(d.addr,a=>ADDR_TYPE[a[0]]).sort((a,b)=>b[1]-a[1]))}</div>
+    <div class="panel"><h3>By name form</h3>${bars(count(d.addr,a=>a[3]).sort((a,b)=>b[1]-a[1]))}<p class="note">${direct.filter(a=>a[3]==='First name only').length?'The only first-name address is "Peter" for Wurm.':'No first names are used anywhere in the excerpt except in the speaker label.'}</p></div>
+    <div class="panel"><h3>By gender of the person or group</h3>${bars(count(d.addr,a=>gKey(a[4])).sort((a,b)=>b[1]-a[1]))}<p class="note">${count(d.addr.filter(a=>a[5]),a=>a[5]).map(([r,n])=>r+' ×'+n).join(' · ')} in pronoun and informal forms.</p></div>
+   </div>
+   <div class="tablewrap"><table><thead><tr><th>Type</th><th>Quote</th><th>Addressee</th><th>Name form</th><th>Gender</th></tr></thead><tbody>${d.addr.map(a=>`<tr><td><span class="tag">${ADDR_TYPE[a[0]]}</span></td><td class="q">${esc(a[1])}</td><td>${esc(a[2])}</td><td>${a[3]}</td><td>${a[4]}${a[6]?' (inferred)':''}</td></tr>`).join('')}</tbody></table></div>
+  </section>
+
+  <section id="q2"><div><div class="eyebrow">Question 2</div><h2>Interjections</h2></div><p class="qtext">${Q[2]}</p>
+   <div class="grid">
+    <div class="panel"><h3>Total: ${ij.length} interjections</h3><h3 style="font-weight:500;color:var(--ink2);font-size:13px">By party</h3>${bars(partyBars(ij))}</div>
+    <div class="panel"><h3>By caller</h3>${bars(callerRows)}</div>
+    <div class="panel"><h3>What the record contains</h3>${bars([['With wording',wording],['Without wording',ij.length-wording],['Caller named',named.length],['Unnamed bench call',ij.length-named.length]])}
+     <p class="note">Not counted: ${d.reactions.map(r=>r[0]+' ×'+r[1]).join(', ')}. Caller gender is recognisable (or inferred) for ${sexCount} of ${ij.length}.</p></div>
+   </div>
+   ${ijTable(k)}
+  </section>
+
+  <section id="q3"><div><div class="eyebrow">Question 3</div><h2>How the President addresses speakers</h2></div><p class="qtext">${Q[3]}</p>
+   <p class="sharednote">The AI's answer to Q3 is identical for both excerpts. It is drawn from other protocol documents, because neither excerpt contains a statement by the President. The figures below are therefore the same on both pages.</p>
+   <div class="grid">
+    <div class="panel"><h3>Addressed persons in the examples</h3>${bars([['Men (Kickl, Schnedlitz, Brandweiner, Marterbauer, Hanger)',5],['Women (Gewessler, Herr, Schuch-Gubik, Erasim, Falkner)',5]])}<p class="note">Kickl appears twice (call-up and call to order) and is counted once. Marterbauer and Hanger are addressed by office or "Herr Kollege".</p></div>
+    <div class="panel"><h3>Speaking time announced (minutes)</h3>${bars(Q3.people.map(p=>[p[0]+' ('+(p[1]==='f'?'f':'m')+', '+p[3]+')',p[2]]))}</div>
+    <div class="panel"><h3>The only differences are grammatical</h3>${bars([['Gendered word pairs',5],['Differences in structure',0],['Differences in tone',0]])}
+     <div class="tablewrap"><table style="min-width:0"><tbody>${Q3.pairs.map(p=>`<tr><td>${p[0]}</td><td>→</td><td>${p[1]}</td></tr>`).join('')}</tbody></table></div></div>
+   </div>
+   <div class="tablewrap"><table><thead><tr><th></th><th>Rosenkranz</th><th>Haubner</th></tr></thead><tbody>
+    <tr><td>Name form</td><td>Title + surname only</td><td>Often adds first name</td></tr>
+    <tr><td>Speaking time</td><td>Announced as its own sentence</td><td>Set in the same sentence, "Ich stelle Ihre Redezeit auf 4 Minuten ein"</td></tr>
+    <tr><td>Example</td><td class="q">Herr Abgeordneter Schnedlitz</td><td class="q">Frau Abgeordnete Melanie Erasim</td></tr></tbody></table></div>
+  </section>
+
+  <section id="q4"><div><div class="eyebrow">Question 4</div><h2>Tone and attitude</h2></div><p class="qtext">${Q[4]}</p>
+   <div class="grid">
+    <div class="panel"><h3>Tone of the ${ij.length} interjections</h3>${bars(toneAll)}<p class="note">Grouped from the AI's descriptions in Q2 and Q5. ${ij.some(x=>x.u)?ij.filter(x=>x.u).length+' reading(s) are marked uncertain by the AI.':''}</p></div>
+    <div class="panel"><h3>Formal or informal toward the speaker</h3>${k===1?bars([['Formal (Sie / Frau Kollegin)',2],['Informal (du)',1],['Interjections without a direct address',11]]):bars([['Formal address to Seemayer',0],['Interjections without a direct address',9],['Interjection aimed at the NEOS (informal "euch")',1]])}
+     <p class="note">Calls to order in the excerpt: 0.</p></div>
+    <div class="panel"><h3>The AI's reading</h3><p>${esc(d.tone4)}</p></div>
+   </div>
+  </section>
+
+  <section id="q5"><div><div class="eyebrow">Question 5</div><h2>Interjections from the FPÖ</h2></div><p class="qtext">${Q[5]}</p>
+   <div class="panel"><h3>${fpo.length} of ${ij.length} interjections come from the FPÖ</h3>
+    <div class="split"><div class="bg-FPÖ" style="flex:${fpo.length}">FPÖ ${fpo.length}</div><div class="rest" style="flex:${ij.length-fpo.length}">${ij.length-fpo.length>1?'Others '+(ij.length-fpo.length):'Others'}</div></div>
+    <p class="note">${named.filter(x=>x.party==='FPÖ').length} by named members and ${fpo.filter(x=>!x.who).length} unnamed "Ruf bei der FPÖ" calls.</p></div>
+   <div class="grid">
+    <div class="panel"><h3>By member</h3>${bars(byMember.map(([n,v])=>[n,v,'FPÖ']))}</div>
+    <div class="panel"><h3>Tone of FPÖ interjections</h3>${bars(toneFpo)}</div>
+   </div>
+   ${ijTable(k,x=>x.party==='FPÖ')}
+  </section>
+
+  <section id="checks"><div><div class="eyebrow">Verification</div><h2>Checks against the transcript</h2></div>
+   <div class="panel"><ul class="checks">${d.checks.map(c=>`<li><span class="ic ${c[0]}">${c[0]==='ok'?'✓':'!'}</span><span>${esc(c[1])}</span></li>`).join('')}</ul></div>
+  </section>`;
+  bind(); if(sel!=null) select(sel,false);
+}
+
+function select(i,scroll){
+  sel=i; const x=IJ[cur][i];
+  document.querySelectorAll('.chip,.tl button,tr.sel').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+  $('#detail').innerHTML=`<b>#${i+1} · ${esc(who(x))}</b> <span class="pill p-${x.party}">${x.party}</span> · ${toneLabel(x.t)}${x.u?' (uncertain)':''}<br>${x.content?'„'+esc(x.content)+'“':'<i>No wording recorded in the protocol.</i>'}<br><span class="note">${esc(x.note)}</span>`;
+  if(scroll){const c=document.querySelector('.chip[data-i="'+i+'"]');c&&c.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+function bind(){
+  document.querySelectorAll('.chip').forEach(e=>e.onclick=()=>select(+e.dataset.i,false));
+  document.querySelectorAll('.tl button').forEach(e=>e.onclick=()=>select(+e.dataset.i,true));
+  document.querySelectorAll('tr.sel').forEach(e=>{e.onclick=()=>{select(+e.dataset.i,true);document.getElementById('overview').scrollIntoView({behavior:'smooth'})};e.onkeydown=ev=>{if(ev.key==='Enter')e.onclick()}});
+  document.querySelectorAll('.tab').forEach(a=>a.onclick=ev=>{ev.preventDefault();document.getElementById(a.dataset.s).scrollIntoView({behavior:'smooth'})});
+}
+function go(k){cur=k;sel=null;renderPicker();render();try{history.replaceState(null,'','#excerpt-'+k)}catch(e){location.hash='excerpt-'+k}}
+function fromHash(){const m=/excerpt-(\d)/.exec(location.hash);if(m&&D[m[1]])cur=+m[1]}
+fromHash();renderPicker();render();
+window.addEventListener('hashchange',()=>{const m=/excerpt-(\d)/.exec(location.hash);if(m&&D[m[1]]&&+m[1]!==cur)go(+m[1])});
+</script>

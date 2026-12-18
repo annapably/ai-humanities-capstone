@@ -16,21 +16,33 @@ Share your working system with peers for testing and critique.
 
 ## How to run
 
+please open attached HTML site (Nationalrat excerpt statistics.html)
+
 ```bash
-# TODO: fill in the steps specific to your prototype
+
+1. Choose one of the two excerpts. Excerpt 1 is a speech by Ines Holzegger (NEOS). Excerpt 2 is a speech by Michael Seemayer (SPÖ).
+2. The page then shows statistics for the five questions: forms of address (Q1), interjections (Q2), how the President addresses speakers (Q3), the tone of address and interruption (Q4) and the interjections from the FPÖ (Q5).
+3. You can see who interjects and how often, which party they belong to, where in the speech the calls fall, and how the tone is distributed.
 ```
 
 ## What the system does
 
-TODO
+Our capstone project, "For the Record: Address and Gender in the Parliament", asks how an AI annotates forms of address and interruptions in the stenographic protocols of the Austrian Nationalrat. We tested several AI systems with the same five questions on two short excerpts. Their answers are long texts that are hard to compare. This page turns the answers into numbers and charts, so patterns can be seen at a glance and checked against the original.
+
+- The numbers come from the AI's answers, not from our own annotation. The AI's output is in experiments_output.docx.
+- The counts of interjections were also checked against the transcript text of the protocol.
+- The tone categories are our grouping of the AI's own wording for each interjection. "Uncertain" means that the AI itself said the text can be read in more than one way.
+- Gender and tone are given only as far as they can be recognised from the text.
+
 
 ## Layers implemented
 
-- [ ] Baseline LLM (`src/01_baseline_llm/`)
-- [ ] Prompt engineering (`src/02_prompt_engineering/`)
-- [ ] RAG (`src/03_rag/`)
+- [x] Baseline LLM (`src/01_baseline_llm/`) -> part of 03_first_experiments
+- [x] Prompt engineering (`src/02_prompt_engineering/`) -> part of 03_first_experiments
+- [x] RAG (`src/03_rag/`) -> new: part of 04_working_prototype
 - [ ] Agents (`src/04_agents/`)
 
 ## Known issues / limitations
 
-- TODO
+- The page covers two excerpts from one protocol. It shows how one AI answered, not what is true for parliament in general. Results will only be representative once the method is applied to many protocols.
+

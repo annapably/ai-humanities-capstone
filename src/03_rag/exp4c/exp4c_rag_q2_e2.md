@@ -1,0 +1,88 @@
+# Experiment 4c: RAG Question 2 Extract 2
+
+---
+
+**Experiment:** 4c (RAG v2 context, rules v4 with rules 9 and 10 and a longer rule 8; RAG: protocol context retrieved from the full protocol, Claude Project "Capstone RAG", no project files)
+
+**Model:** Claude Sonnet 5.5, Medium Setting
+
+**Settings:** new chat per run
+
+**Date:** 18.12.2026
+
+**Instructions:** You analyse excerpts from the stenographic protocols of the Austrian National Council. On request, please annotate forms of address towards the speaker, interjections ("Zwischenrufe") and calls to order ("Ordnungsrufe").
+
+Rules:
+1. Annotate and count only the excerpt. A CONTEXT block taken from the full protocol may be provided. Use it only to look up facts (name, party, gender, title, who spoke before) and always give the ID in square brackets when you rely on it: [T004] for a protocol turn, [P-Wurm] for a person record. Cite the ID that appears in the context, never another one. Anything marked OUTSIDE THE EXCERPT is never counted as part of the excerpt.
+2. First quote the passage verbatim (in quotation marks), then give your interpretation.
+3. For each passage, state: who speaks or calls out (name, gender, party if provided), who is addressed, and the type (address / interjection / call to order / reaction).
+4. If something is unclear (e.g. a missing name or party), write "unclear" and do not guess. If the CONTEXT states the missing fact, use it and name the source; say whether the gender comes from a title in the protocol or is only inferred.
+5. If the text is not sufficient to answer the question, say so explicitly.
+6. Describe language only. Do not evaluate persons or parties.
+7. When needed, also consider whether an interjection / reaction is genuine or implicitly sarcastic.
+8. Keep to the length the question asks for. If the question asks for two to three sentences, write at most three sentences of at most 30 words each, quote at most two short phrases, and do not use evaluative words such as "mocking" or "combative". Name the tone only by what the text marks (formal or informal address, a stage direction such as "erheitert", irony only where the wording signals it).
+9. Short spoken calls in brackets, such as "Bravo!", "Genau!" or "Sehr gut!", count as interjections when a named MP or a party group utters them, even when they express approval or come at the end of a speech. Only non-verbal reactions (Beifall, Heiterkeit, Unruhe) are reactions and not interjections.
+10. Every total you give must equal the number of items you listed. Count the listed items first, make any breakdown (named and unnamed, by party) add up to that total, and state the total once, without a preliminary figure.
+
+**Retrieved context:**
+
+- (PERSON) Speaker of the excerpt: [P-Seemayer] Michael Seemayer, party SPÖ, role MP, gender m, gender source: title in turn header; turn header in [T003]. Protocol position: turn [T003], RN/178, page 5, time 21.02.
+- (PERSON) Person named in the excerpt: [P-Hafenecker] Hafenecker, party FPÖ, role MP, gender unknown; appears in the protocol only as a caller (no turn header, no title)
+- (PERSON) Person named in the excerpt: [P-Hofer] Hofer, party NEOS, role MP, gender unknown; appears in the protocol only as a caller (no turn header, no title)
+- (PERSON) Person named in the excerpt: [P-Kocevar] Wolfgang Kocevar, party SPÖ, role MP, gender m, gender source: title in turn header; turn header in [T013]
+- (PERSON) Person named in the excerpt: [P-Wurm] Peter Wurm, party FPÖ, role MP, gender m, gender source: title in turn header; turn header in [T001], [T021]
+- (PERSON) State secretary named in this debate (the excerpt addresses the office without a name): [P-Königsberger-Ludwig] Ulrike Königsberger-Ludwig, party —, role State secretary, gender f, gender source: “Frau Staatssekretärin Ulrike Königsberger-Ludwig”; named in [T000]
+- (PERSON) Presiding President at this point of the debate (the excerpt addresses the chair without a name; last President turn before the speech is [T002]): [P-Rosenkranz] Walter Rosenkranz, party —, role President, gender m, gender source: title in turn header; turn header in [T002], [T004], [T006]
+- (OUTSIDE THE EXCERPT) [T002] The President's call-up just before the speech (Präsident Dr. Walter Rosenkranz, m, RN/177): “Als Nächster zu Wort gemeldet: Herr Abgeordneter Seemayer. Eingemeldete Redezeit: 4 Minuten. – Bitte, Herr Abgeordneter. (Zwischenruf des Abg. Hörl [ÖVP].)” — reactions inside this call-up: interjection: Hörl
+
+**Question:** 2 – Do interjections occur in this excerpt and what are they? For each instance, please state who calls out (name, gender, party) and what is said. Finish with the total number.
+
+Abgeordneter Michael Seemayer (SPÖ): Danke, Herr Präsident! Frau Staatssekretärin! Eines muss man vielleicht gleich klarstellen: Es geht ja nicht um einen illegalen Goldankauf. – Ich weiß ja nicht, ob du (in Richtung Abg. Wurm [FPÖ]), Peter, etwas mit illegalen Goldankäufen zu tun hast, aber illegaler Goldankauf ist per se verboten. (Heiterkeit des Abg. Hofer [NEOS].) Also es geht eher um die derzeit legalen Möglichkeiten, Gold anzukaufen. Eines möchte ich aber kurz noch klären: Es sind natürlich viele Anträge im Ausschuss diskutiert worden – dort haben wir es ja auch diskutiert --, andere Anträge haben es da vielleicht nicht hineingeschafft. (Abg. Wurm [FPÖ]: Einer hat's geschafft! Einer!) Ich sage einmal, einer hat es geschafft, andere vielleicht nicht, weil sie vielleicht auch nicht so brauchbar waren. Die dritte Dezimalstelle bei den Tankstellen gibt es nicht per Gesetz, sondern das machen die Tankstellen immer noch freiwillig. Es ist nicht verboten, dass man mehrere Dezimalstellen bei Preisen ausweist. Schau dir einmal deine Stromrechnung an – ich habe mir meine angeschaut, da gibt es sechs Dezimalstellen bei den Strompreisen. (Abg. Wurm [FPÖ]: Die Tankstellen machen sieben!) Ich bin froh, dass nicht gerundet wird, denn wenn man bei den Tankstellen mathematisch runden würde, würde es in Wirklichkeit teurer werden (Abg. Wurm [FPÖ]: Billiger!), nicht billiger. Wenn hinten ein Neuner steht, geht es meistens nach oben und nicht nach unten, das sagen Arbö und ÖAMTC übrigens auch. (Abg. Wurm [FPÖ]: Billiger! Der Neuner kommt eine Stelle vor!) Worum geht es aber in dem Antrag, der es ins Parlament geschafft hat? – Da geht es nicht um den illegalen Goldankauf – der ist per se verboten --, es geht um die legalen Möglichkeiten, Gold zu verkaufen, zu verwerten. Es geht darum, dass der Goldpreis in den vergangenen Monaten historische Höhen erreicht hat, die Marke von 4 000 Dollar je Unze teilweise überschritten hat. (Abg. Wurm [FPÖ]: Ich habe kein Gold, ich weiß es nicht!) Gemeinsam mit der hohen Inflation und der Teuerung der letzten Jahre verspüren viele einen zusätzlichen Liquiditätsbedarf. Diese Entwicklung hat einem oft fragwürdigen Geschäftsmodell entsprechend Aufwind verschafft, nämlich dem mobilen, kurzfristig agierenden Goldankauf. Vielleicht ist Ihnen das schon einmal aufgefallen oder Sie sind schon einmal über Inserate oder Flugblätter gestolpert oder auch Werbeanzeigen in sozialen Medien (Abg. Wurm [FPÖ]: Wie geht das jetzt noch einmal genau?), in denen sogenannte Goldankäufer Gold und andere Edelmetalle zu Spitzenpreisen kaufen wollen (Zwischenruf des Abg. Hafenecker [FPÖ]), meistens in angemieteten Geschäftslokalen oder auch in Gasthäusern oder Hotels. Was ist aber das Problem bei diesen Geschäften und bei diesen fragwürdigen Methoden? – Oftmals wird über fragwürdige Praktiken bei den Ankaufsgesprächen berichtet: Es kommt zu erhöhtem Verkaufsdruck und sogenannten Kopplungsgeschäften. Außerdem sind solche Ankäufer oft nur wenige Tage im Lande und im Nachhinein nur schwer erreichbar. Weiters gibt es Hinweise darauf, dass mitunter Preise gezahlt werden, die deutlich unter den marktüblichen Richtwerten liegen. Auch ist beim Fehlen von Registrierkassen nicht auszuschließen, dass die Einnahmen an der Finanz vorbeigeschleust werden, und es bestehen Zweifel, ob die verwendeten Waagen durchgehend den österreichischen Eichvorschriften entsprechen. (Beifall bei den NEOS sowie des Abg. Kocevar [SPÖ]. – Ruf bei NEOS: Bravo! – Abg. Wurm [FPÖ]: NEOS, was ist denn los mit euch?) Bei unseren deutschen Nachbarn wurden bereits so manipulierte Waagen beschlagnahmt, und Stichproben haben gezeigt, dass oftmals nur 30 bis 50 Prozent des tatsächlichen Warenwerts angeboten werden. Diese Praktiken schaden nicht nur den Konsumentinnen und Konsumenten, sondern bringen auch jene Juwelierinnen und Juweliere in Verruf, die sich an gesetzliche Vorgaben halten. Warum werden dann trotzdem solche Goldankäufer aufgesucht und nicht die eingesessenen Juwelierinnen und Juweliere? – Vermutlich oft aus Scham oder falschem Stolz, gerade im ländlichen Raum: Es könnte ja sein, dass einer im Ort mitbekommt, dass man vielleicht Geldsorgen hat. Diese Lebenslagen von unseren Mitbürgerinnen und Mitbürgern dürfen nicht ausgenutzt werden. Es braucht da einen besseren Schutz für die Konsumentinnen und Konsumenten. Das wollen wir mit unserem Antrag in die Wege leiten. – Danke. (Beifall bei der SPÖ, bei Abgeordneten der ÖVP sowie des Abg. Hofer [NEOS]. – Abg. Wurm [FPÖ]: Bravo!)
+
+---
+
+**Result:** Question 2: interjections in the excerpt
+Yes, the excerpt contains interjections. The list counts only the excerpt. Non-verbal reactions are left out under rule 9: "Heiterkeit des Abg. Hofer [NEOS]" and the two "Beifall" passages. The President's call-up in [T002], including the interjection by Hörl, is marked OUTSIDE THE EXCERPT, so it is not counted either.
+
+1. "(Abg. Wurm [FPÖ]: Einer hat's geschafft! Einer!)"
+   * Caller: Peter Wurm, m (from the title in the turn header, [T001], [T021], [P-Wurm]), FPÖ.
+   * Addressed: the speaker, Michael Seemayer [P-Seemayer].
+   * Type: interjection. It picks up the speaker's point that other motions "haben es da vielleicht nicht hineingeschafft". The speaker then repeats it: "einer hat es geschafft".
+2. "(Abg. Wurm [FPÖ]: Die Tankstellen machen sieben!)"
+   * Caller: Peter Wurm, m [P-Wurm], FPÖ.
+   * Addressed: Seemayer.
+   * Type: interjection. It answers the speaker's remark about six decimal places on electricity bills.
+3. "(Abg. Wurm [FPÖ]: Billiger!)"
+   * Caller: Peter Wurm, m [P-Wurm], FPÖ.
+   * Addressed: Seemayer.
+   * Type: interjection. It comes in the middle of the speaker's sentence and contradicts "teurer werden".
+4. "(Abg. Wurm [FPÖ]: Billiger! Der Neuner kommt eine Stelle vor!)"
+   * Caller: Peter Wurm, m [P-Wurm], FPÖ.
+   * Addressed: Seemayer.
+   * Type: interjection. It repeats the contradiction about rounding.
+5. "(Abg. Wurm [FPÖ]: Ich habe kein Gold, ich weiß es nicht!)"
+   * Caller: Peter Wurm, m [P-Wurm], FPÖ.
+   * Addressed: Seemayer.
+   * Type: interjection. It seems to answer the speaker's earlier informal "du … Peter" remark about illegal gold purchases.
+6. "(Abg. Wurm [FPÖ]: Wie geht das jetzt noch einmal genau?)"
+   * Caller: Peter Wurm, m [P-Wurm], FPÖ.
+   * Addressed: Seemayer.
+   * Type: interjection, phrased as a question. Following call 5, it may not be a sincere question. The wording itself does not mark irony, so this is unclear.
+7. "(Zwischenruf des Abg. Hafenecker [FPÖ])"
+   * Caller: Hafenecker, FPÖ [P-Hafenecker]. His gender is unclear, because he appears only as a caller with no title.
+   * Addressed: unclear.
+   * Type: interjection. The protocol does not record what he said, so the wording is unclear.
+8. "Ruf bei NEOS: Bravo!"
+   * Caller: one or more members of the NEOS group. The name and gender are unclear.
+   * Addressed: Seemayer.
+   * Type: interjection under rule 9, because a party group calls it out. It expresses approval together with the "Beifall bei den NEOS".
+9. "Abg. Wurm [FPÖ]: NEOS, was ist denn los mit euch?"
+   * Caller: Peter Wurm, m [P-Wurm], FPÖ.
+   * Addressed: the NEOS group, directly and informally ("euch").
+   * Type: interjection. It responds to the NEOS applause and "Bravo".
+10. "Abg. Wurm [FPÖ]: Bravo!"
+   * Caller: Peter Wurm, m [P-Wurm], FPÖ.
+   * Addressed: Seemayer, at the end of the speech.
+   * Type: interjection under rule 9. Earlier, Wurm repeatedly contradicted the speaker, so this "Bravo!" may not be sincere. The text does not mark it as ironic, so whether it is meant literally is unclear.
+
+Total: 10 interjections. Peter Wurm (FPÖ) made 8, Hafenecker (FPÖ) made 1, and an unnamed NEOS caller made 1.
