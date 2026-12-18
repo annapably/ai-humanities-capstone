@@ -16,7 +16,7 @@ Share your working system with peers for testing and critique.
 
 ## How to run
 
-please open attached HTML site (Nationalrat excerpt statistics.html)
+Please open the attached HTML site (Nationalrat excerpt statistics.html)
 
 ```bash
 
