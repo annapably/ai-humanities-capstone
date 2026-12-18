@@ -16,13 +16,25 @@ Share your working system with peers for testing and critique.
 
 ## How to run
 
-Please open the attached HTML site (Nationalrat excerpt statistics.html)
+Option A: statistics page (no installation)
 
 ```bash
-
+Open the attached HTML site (Nationalrat excerpt statistics.html) in a browser.
 1. Choose one of the two excerpts. Excerpt 1 is a speech by Ines Holzegger (NEOS). Excerpt 2 is a speech by Michael Seemayer (SPÖ).
 2. The page then shows statistics for the five questions: forms of address (Q1), interjections (Q2), how the President addresses speakers (Q3), the tone of address and interruption (Q4) and the interjections from the FPÖ (Q5).
 3. You can see who interjects and how often, which party they belong to, where in the speech the calls fall, and how the tone is distributed.
+```
+
+Option B: RAG scripts (Layer 3)
+```bash
+
+1. pip install -r requirements.txt
+2. Put the protocol PDF (…20_55_23_01033634) in data/raw/stenographic_protocols/
+3. python src/03_rag/ingest.py   (builds the index and the parsed protocol)
+4. Add ANTHROPIC_API_KEY=... to .env, then:
+   python src/03_rag/query.py "Which interjections come from FPÖ members?" --excerpt data/raw/milestone3_excerpt1.txt
+   (requires own API key, still working on that)
+5. Open "Nationalrat excerpt statistics.html" in a browser for the statistics page.
 ```
 
 ## What the system does
@@ -46,3 +58,6 @@ Our capstone project, "For the Record: Address and Gender in the Parliament", as
 
 - The page covers two excerpts from one protocol. It shows how one AI answered, not what is true for parliament in general. Results will only be representative once the method is applied to many protocols.
 
+### Disclaimer:
+- Source documents can already be found in data/raw from previous milestone (3).
+- RAG base done, ingest-pipeline TBC since we do not have an API key yet.
